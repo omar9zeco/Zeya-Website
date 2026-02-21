@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zeya - Your Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./notifications.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="menu-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="logo"><a href="/" style="text-decoration: none; color: inherit;">ZEYA</a></div>
+            <div class="header-icons">
+                <button class="icon-btn bag-icon" onclick="window.location.href='/cart.html'">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M6 6h12v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6z" />
+                        <path d="M16 6a4 4 0 0 0-8 0" />
+                    </svg>
+                </button>
+                <button class="icon-btn user-icon active-nav" onclick="window.location.href='/login.html'">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M20 21a8 8 0 1 0-16 0" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="profile-page">
+            <div class="profile-container">
+                <!-- Sidebar / Profile Info -->
+                <aside class="profile-sidebar">
+                    <div class="profile-avatar">
+                        <span class="avatar-initials">ZK</span>
+                    </div>
+                    <h2 class="profile-name">Zeyad Khaled</h2>
+                    <p class="profile-tier">ELITE MEMBER</p>
+                    <p class="profile-id">ID: #8821-XQ</p>
+                    
+                    <nav class="profile-nav">
+                        <button class="profile-nav-btn active">DASHBOARD</button>
+                        <button class="profile-nav-btn">MY COLLECTION</button>
+                        <button class="profile-nav-btn">SETTINGS</button>
+                        <button class="profile-nav-btn logout">LOGOUT</button>
+                    </nav>
+                </aside>
+
+                <!-- Content Area -->
+                <div class="profile-content">
+                    <div class="dashboard-grid">
+                        <!-- Stat Card 1 -->
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span>OWNED PIECES</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6h12v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6z"/><path d="M16 6a4 4 0 0 0-8 0"/></svg>
+                            </div>
+                            <div class="stat-value">00</div>
+                            <div class="stat-desc">No pieces in collection</div>
+                        </div>
+
+                        <!-- Stat Card 2 -->
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span>TOTAL VALUE</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            </div>
+                            <div class="stat-value">$0</div>
+                            <div class="stat-desc">Start your collection</div>
+                        </div>
+
+                         <!-- Recent Activity -->
+                         <div class="activity-card">
+                            <h3 class="card-title">RECENT ACTIVITY</h3>
+                            <div class="empty-state" style="color: rgba(255,255,255,0.5); font-size: 0.9rem; padding: 1rem 0;">
+                                No recent activity
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/notifications.js"></script>
+    <script src="/navigation.js"></script>
+    <script type="module" src="/profile.js"></script>
+</body>
+
+</html>

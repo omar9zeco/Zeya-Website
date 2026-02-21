@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zeya - Product Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./notifications.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="menu-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="logo"><a href="/" style="text-decoration: none; color: inherit;">ZEYA</a></div>
+            <div class="header-icons">
+                <button class="icon-btn bag-icon" onclick="window.location.href='/cart.html'">
+                    <!-- Simple Bag/Cart Icon -->
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M6 6h12v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6z" />
+                        <path d="M16 6a4 4 0 0 0-8 0" />
+                    </svg>
+                </button>
+                <button class="icon-btn user-icon" onclick="window.location.href='/login.html'">
+                    <!-- Simple User Icon -->
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M20 21a8 8 0 1 0-16 0" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="product-page">
+            <a href="/gallery.html" class="back-link">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                BACK TO GALLERY
+            </a>
+            <div class="ambient-glow"></div>
+            <h1 id="bgWatermark" class="bg-watermark">ZEYA</h1>
+            
+            <div class="product-image-container">
+                <div class="main-image-wrapper">
+                    <img id="productImage" src="" alt="Product" class="product-image-large">
+                </div>
+                <div class="gallery-sidebar" id="gallerySidebar" style="display: none;">
+                    <button class="gallery-nav-btn prev" id="galleryPrevBtn" aria-label="Previous">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 18l-6-6 6-6"/>
+                        </svg>
+                    </button>
+                    <div class="gallery-thumbnails-wrapper" id="galleryThumbnailsWrapper">
+                        <!-- Thumbnails will be injected here -->
+                    </div>
+                    <button class="gallery-nav-btn next" id="galleryNextBtn" aria-label="Next">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="product-details">
+                <div class="product-header">
+                    <!-- <span class="collection-tag">LIMITED COLLECTION</span> -->
+                    <h1 id="productName" class="product-title-large">Loading...</h1>
+                </div>
+
+                <div class="price-container">
+                    <div id="productPrice" class="product-price">$0</div>
+                    <div class="price-label">USD</div>
+                </div>
+
+                <div class="divider"></div>
+
+                <p id="productDesc" class="product-description">
+                    Loading description...
+                </p>
+                
+                <div class="product-meta-grid">
+                    <div class="meta-item">
+                        <span class="meta-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        </span>
+                        <div class="meta-content">
+                            <span class="meta-label">Availability</span>
+                            <span id="productCount" class="meta-value">00 / 00</span>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                        </span>
+                        <div class="meta-content">
+                            <span class="meta-label">Collection</span>
+                            <span id="productCollection" class="meta-value">Unknown</span>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </span>
+                        <div class="meta-content">
+                            <span class="meta-label">Authenticity</span>
+                            <span class="meta-value">Verified</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="buy-btn">
+                    <span class="btn-text">ACQUIRE NOW</span>
+                    <span class="btn-shine"></span>
+                </button>
+            </div>
+        </main>
+    </div>
+    <script src="/notifications.js"></script>
+    <script src="/navigation.js"></script>
+    <script type="module" src="/product.js"></script>
+</body>
+
+</html>

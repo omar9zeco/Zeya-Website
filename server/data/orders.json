@@ -1,0 +1,26 @@
+[
+  {
+    "id": 473572705,
+    "status": "pending",
+    "createdAt": "2026-02-21T00:33:02.304Z",
+    "customer": {
+      "fullName": "Admin",
+      "email": "admin@gmail.com",
+      "phone": "1060287102",
+      "address": "zaki rageb",
+      "city": "Alexandria",
+      "zipCode": "21500"
+    },
+    "items": [
+      {
+        "id": 1,
+        "name": "ZEE",
+        "price": "250",
+        "image": "/assets/uploads/product-1771546682503-291960274.webp",
+        "collection": "Treex"
+      }
+    ],
+    "totalAmount": 250,
+    "currency": "EGP"
+  }
+]

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zeya - Access</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./notifications.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="menu-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="logo"><a href="/" style="text-decoration: none; color: inherit;">ZEYA</a></div>
+            <div class="header-icons">
+                <button class="icon-btn bag-icon" onclick="window.location.href='/cart.html'">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M6 6h12v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6z" />
+                        <path d="M16 6a4 4 0 0 0-8 0" />
+                    </svg>
+                </button>
+                <button class="icon-btn user-icon active-nav">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M20 21a8 8 0 1 0-16 0" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="login-page">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-target="login">LOGIN</button>
+                    <button class="auth-tab" data-target="signup">SIGN UP</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <label for="login-email">EMAIL</label>
+                        <input type="email" id="login-email" placeholder="enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">PASSWORD</label>
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-footer">
+                        <a href="#" class="forgot-pass">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="cta-button auth-submit">ACCESS ACCOUNT</button>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="signup-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="signup-name">FULL NAME</label>
+                        <input type="text" id="signup-name" placeholder="enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">EMAIL</label>
+                        <input type="email" id="signup-email" placeholder="enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">PASSWORD</label>
+                        <input type="password" id="signup-password" placeholder="create password" required>
+                    </div>
+                    <button type="submit" class="cta-button auth-submit">JOIN ZEYA</button>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="/notifications.js"></script>
+    <script src="/navigation.js"></script>
+    <script type="module" src="/login.js"></script>
+</body>
+
+</html>

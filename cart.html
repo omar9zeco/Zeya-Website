@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zeya - Your Cart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./notifications.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="menu-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="logo"><a href="/" style="text-decoration: none; color: inherit;">ZEYA</a></div>
+            <div class="header-icons">
+                <button class="icon-btn bag-icon" onclick="window.location.href='/cart.html'">
+                    <!-- Simple Bag/Cart Icon -->
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M6 6h12v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6z" />
+                        <path d="M16 6a4 4 0 0 0-8 0" />
+                    </svg>
+                </button>
+                <button class="icon-btn user-icon" onclick="window.location.href='/login.html'">
+                    <!-- Simple User Icon -->
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M20 21a8 8 0 1 0-16 0" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="cart-page">
+            <h1 class="page-title">YOUR CART</h1>
+            
+            <div class="cart-container">
+                <div id="cartItems" class="cart-items">
+                    <!-- Cart items will be injected here -->
+                    <p class="empty-cart-message">Your cart is empty.</p>
+                </div>
+
+                <div class="cart-summary" id="cartSummary" style="display: none;">
+                    <div class="summary-header">ORDER SUMMARY</div>
+                    
+                    <div class="summary-row">
+                        <span>SUBTOTAL</span>
+                        <span id="cartSubtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>SHIPPING</span>
+                        <span>CALCULATED AT CHECKOUT</span>
+                    </div>
+                    
+                    <div class="divider"></div>
+                    
+                    <div class="total-row">
+                        <span>TOTAL</span>
+                        <span id="cartTotal">$0.00</span>
+                    </div>
+                    
+                    <button id="checkoutBtn" class="buy-btn">
+                        <span class="btn-text">PROCEED TO CHECKOUT</span>
+                        <span class="btn-shine"></span>
+                    </button>
+                    
+                    <div class="secure-checkout">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        SECURE CHECKOUT
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/notifications.js"></script>
+    <script src="/navigation.js"></script>
+    <script type="module" src="/cart.js"></script>
+</body>
+
+</html>

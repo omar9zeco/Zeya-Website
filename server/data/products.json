@@ -1,0 +1,41 @@
+[
+    {
+        "id": 1,
+        "name": "ZEE",
+        "description": "Zee",
+        "price": "250",
+        "count": "20",
+        "total": "20",
+        "color": "#1238",
+        "collection": "Treex",
+        "image": "/assets/uploads/product-1771546682503-291960274.webp",
+        "gallery": [
+            "/assets/uploads/product-1771550103831-896197287.webp",
+            "/assets/uploads/product-1771550103843-313985934.webp",
+            "/assets/uploads/product-1771550103855-675912272.webp"
+        ]
+    },
+    {
+        "id": 2,
+        "name": "FEE",
+        "description": "Fee",
+        "price": "250",
+        "count": "20",
+        "total": "20",
+        "color": "#1238",
+        "collection": "Treex",
+        "image": "/assets/uploads/product-1771546701173-786806711.webp"
+    },
+    {
+        "id": 3,
+        "name": "TEE",
+        "description": "Tee",
+        "price": "250",
+        "count": "0",
+        "total": "20",
+        "color": "#1238",
+        "collection": "Treex",
+        "image": "/assets/uploads/product-1771546722001-544227723.webp",
+        "gallery": []
+    }
+]

@@ -1,0 +1,103 @@
+/* Toast Notifications */
+#toast-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 9999;
+    pointer-events: none; /* Allow clicking through container */
+}
+
+.toast {
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.2rem 2rem;
+    border-radius: 12px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 300px;
+    transform: translateX(100%);
+    opacity: 0;
+    animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    pointer-events: auto; /* Enable clicking on toasts */
+    border-left: 4px solid rgba(255, 255, 255, 0.08);
+}
+
+.toast.success { border-left-color: #4CAF50; }
+.toast.error { border-left-color: #FF5252; }
+.toast.info { border-left-color: #C5A059; }
+
+.toast-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.toast.success .toast-icon { color: #4CAF50; }
+.toast.error .toast-icon { color: #FF5252; }
+.toast.info .toast-icon { color: #C5A059; }
+
+.toast-content {
+    flex: 1;
+}
+
+.toast-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.toast-message {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+@keyframes slideIn {
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    to {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+}
+
+/* Modal Styles Removed as requested */
+
+/* Ensure buttons from other CSS files work here too if classes match, 
+   but redefined strictly here for portability */
+.btn-gold {
+    background: #C5A059;
+    color: #000;
+    border: none;
+    padding: 1rem 2rem;
+    font-family: 'Syncopate', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 8px; /* Consistent radius */
+}
+
+.btn-gold:hover {
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(197, 160, 89, 0.3);
+}

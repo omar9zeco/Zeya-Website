@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZEYA | Command Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="notifications.css">
+</head>
+<body>
+    <div class="admin-page">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="brand-logo">ZEYA</div>
+            
+            <nav class="nav-links">
+                <div class="nav-item active" data-target="products">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                    </svg>
+                    INVENTORY
+                </div>
+                <div class="nav-item" data-target="collections">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    COLLECTIONS
+                </div>
+                <div class="nav-item" data-target="add-product">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    ADD PRODUCT
+                </div>
+                <div class="nav-item" data-target="users">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    ACCESS LIST
+                </div>
+                <div class="nav-item" data-target="orders">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    ORDERS
+                </div>
+            </nav>
+
+            <div class="user-profile">
+                <div class="user-avatar"></div>
+                <div>
+                    <div style="font-size: 0.9rem; font-weight: 600;">ADMIN</div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.1em;">COMMANDER</div>
+                </div>
+                <button id="logout-btn" class="logout-btn" title="Logout">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="page-header animate-in">
+                <div class="page-title">
+                    <h1>COMMAND CENTER</h1>
+                    <p>MANAGE YOUR EMPIRE</p>
+                </div>
+                <button class="btn-gold" style="padding: 0.8rem 2rem; font-size: 0.8rem;" onclick="location.href='/'">
+                    View Live Site
+                </button>
+            </header>
+
+            <div class="stats-grid animate-in delay-1">
+                <div class="stat-card">
+                    <div class="stat-label">Total Products</div>
+                    <div class="stat-value" id="total-products-count">--</div>
+                    <div style="font-size: 0.8rem; color: #4caf50;">+ ACTIVE</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Value</div>
+                    <div class="stat-value" id="total-value-count">$0.00</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">ESTIMATED</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Registered Users</div>
+                    <div class="stat-value" id="total-users-count">--</div>
+                    <div style="font-size: 0.8rem; color: var(--accent-gold);">MEMBERS</div>
+                </div>
+            </div>
+
+            <!-- Products Section (Inventory Only) -->
+            <div id="products-section" class="section-content active animate-in delay-2">
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <h3 class="panel-title">INVENTORY DATABASE</h3>
+                    </div>
+                    <div class="table-container">
+                        <table class="modern-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>NAME</th>
+                                    <th>PRICE</th>
+                                    <th>AVAILABILITY</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-table-body">
+                                <!-- JS Injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collections Section -->
+            <div id="collections-section" class="section-content animate-in delay-2">
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <h3 class="panel-title">COLLECTIONS MANAGER</h3>
+                    </div>
+                    
+                    <!-- Create Collection Form -->
+                    <form id="add-collection-form" enctype="multipart/form-data" style="margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-color);">
+                        <div class="input-grid" style="grid-template-columns: 1fr 2fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label class="form-label">Collection Image</label>
+                                <input type="file" name="image" class="glass-input" accept="image/*" required style="padding: 0.5rem;">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">New Collection Name</label>
+                                <input type="text" name="name" class="glass-input" placeholder="e.g. SUMMER 2026" required>
+                            </div>
+                            <div class="form-group" style="display: flex; align-items: flex-end;">
+                                <button type="submit" class="btn-gold" style="width: 100%;">CREATE COLLECTION</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Collections List -->
+                    <div class="table-container">
+                        <table class="modern-table">
+                            <thead>
+                                <tr>
+                                    <th>IMAGE</th>
+                                    <th>NAME</th>
+                                    <th>ITEMS</th>
+                                    <th>CREATED</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="collections-table-body">
+                                <!-- JS Injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Product Section -->
+            <div id="add-product-section" class="section-content animate-in delay-2">
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <h3 class="panel-title">ADD NEW PRODUCT</h3>
+                    </div>
+                    <form id="add-product-form" enctype="multipart/form-data">
+                        <div class="input-grid">
+                            <div class="form-group full-width">
+                                <label class="form-label">Product Image (Max 100MB)</label>
+                                <div class="file-upload-container" id="drop-zone">
+                                    <input type="file" name="image" id="file-input" class="file-input" accept="image/*" hidden>
+                                    <div class="upload-content">
+                                        <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                        <p>Drag & Drop or Click to Upload</p>
+                                        <p class="sub-text" style="font-size: 0.7rem; opacity: 0.6;">Supports: JPG, PNG, WEBP</p>
+                                    </div>
+                                    <div class="preview-container" id="preview-container" style="display: none;">
+                                        <img id="image-preview" src="" alt="Preview" class="preview-image">
+                                        <button type="button" class="remove-file" id="remove-file">×</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label class="form-label">Gallery Images (Multiple)</label>
+                                <div class="file-upload-container" id="gallery-drop-zone">
+                                    <input type="file" name="gallery" id="gallery-input" class="file-input" accept="image/*" multiple hidden>
+                                    <div class="upload-content" id="gallery-upload-content">
+                                        <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                        <p>Drag & Drop or Click to Upload Gallery Images</p>
+                                    </div>
+                                    <div class="preview-container" id="gallery-preview-container" style="display: none; flex-wrap: wrap; gap: 10px;">
+                                        <!-- JS will populate this -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Product Name</label>
+                                <input type="text" name="name" class="glass-input" placeholder="e.g. THE OBSIDIAN" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Price (USD)</label>
+                                <input type="text" name="price" class="glass-input" placeholder="e.g. 4,500" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Collection</label>
+                                <select name="collection" id="collection-select" class="glass-input">
+                                    <option value="">Select Collection...</option>
+                                    <!-- Populated via JS -->
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label">Description</label>
+                                <textarea name="description" class="glass-input" rows="3" placeholder="Describe the masterpiece..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Color Code (Hex)</label>
+                                <input type="text" name="color" class="glass-input" placeholder="#000000">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Current Stock</label>
+                                <input type="text" name="count" class="glass-input" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Total Edition Limit</label>
+                                <input type="text" name="total" class="glass-input" placeholder="0">
+                            </div>
+                        </div>
+                        <div style="margin-top: 2rem; text-align: right;">
+                            <button type="submit" class="btn-gold">INITIALIZE PRODUCT</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Edit Collection Modal -->
+            <div id="edit-collection-modal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+                <div class="glass-panel" style="width: 500px; max-width: 90%;">
+                    <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3 class="panel-title">EDIT COLLECTION</h3>
+                        <button onclick="closeEditCollectionModal()" style="background: none; border: none; color: #fff; cursor: pointer; font-size: 1.5rem;">&times;</button>
+                    </div>
+                    <form id="edit-collection-form" enctype="multipart/form-data">
+                        <input type="hidden" name="id" id="edit-collection-id">
+                        <div class="form-group">
+                            <label class="form-label">Current Image</label>
+                            <div id="current-collection-image" style="width: 100px; height: 100px; background-size: cover; background-position: center; margin-bottom: 1rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2);"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">New Image (Optional)</label>
+                            <input type="file" name="image" class="glass-input" accept="image/*" style="padding: 0.5rem;">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Collection Name</label>
+                            <input type="text" name="name" id="edit-collection-name" class="glass-input" required>
+                        </div>
+                        <div class="form-group" style="text-align: right; margin-top: 2rem;">
+                            <button type="submit" class="btn-gold">SAVE CHANGES</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div id="users-section" class="section-content animate-in delay-2">
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <h3 class="panel-title">ACCESS LIST</h3>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>USER</th>
+                                    <th>EMAIL</th>
+                                    <th>STATUS</th>
+                                    <th>JOINED</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <!-- Users will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="orders-section" class="section-content animate-in delay-2">
+                <div class="glass-panel">
+                    <div class="panel-header" style="flex-direction: column; align-items: flex-start; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                            <h3 class="panel-title">ORDERS LOG</h3>
+                            <div class="panel-actions">
+                                <button class="btn-gold" onclick="exportOrdersToWord()" style="margin-right: 1rem;">EXPORT WORD</button>
+                                <button class="btn-gold" onclick="loadOrders()">REFRESH</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Order Tabs -->
+                        <div class="order-tabs">
+                            <button class="order-tab active" data-filter="all">ALL ORDERS</button>
+                            <button class="order-tab" data-filter="pending">PENDING</button>
+                            <button class="order-tab" data-filter="shipped">SHIPPED</button>
+                            <button class="order-tab" data-filter="cancelled">CANCELLED</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ORDER ID</th>
+                                    <th>CUSTOMER</th>
+                                    <th>ITEMS</th>
+                                    <th>TOTAL</th>
+                                    <th>STATUS</th>
+                                    <th>DATE</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table-body">
+                                <!-- Orders will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content glass-panel" style="max-width: 600px;">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">ORDER DETAILS</h2>
+            <div id="order-details-content">
+                <!-- Details injected here -->
+            </div>
+        </div>
+    </div>
+    <script src="/notifications.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
